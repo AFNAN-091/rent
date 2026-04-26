@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  --bg: #f2efe7;
+  --panel: rgba(255, 252, 247, 0.88);
+  --panel-border: rgba(91, 67, 44, 0.18);
+  --text: #1d1a16;
+  --muted: #6c6257;
+  --accent: #b4491f;
+  --accent-dark: #7c2d12;
+  --shadow: 0 24px 60px rgba(78, 54, 31, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Hind Siliguri", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 153, 0.45), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(180, 73, 31, 0.16), transparent 26%),
+    linear-gradient(160deg, #f8f2e8 0%, #efe4d3 52%, #e8ddcf 100%);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 760px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.7rem);
+  line-height: 0.98;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.lookup-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.lookup-form label {
+  display: block;
+}
+
+.lookup-form span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.lookup-form select,
+.lookup-form button {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(91, 67, 44, 0.2);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.lookup-form button {
+  border: none;
+  background: linear-gradient(135deg, var(--accent) 0%, #d3642f 100%);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lookup-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.message {
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.error {
+  color: #b42318;
+}
+
+.fare-card {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #20160e 0%, #4f2d18 100%);
+  color: #fff8f3;
+}
+
+.fare-label,
+.meta-label {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.fare-card h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 4vw, 3.4rem);
+}
+
+.fare-card p {
+  margin: 8px 0 0;
+}
+
+.muted {
+  opacity: 0.72;
+}
+
+.route-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.route-meta div {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(91, 67, 44, 0.12);
+}
+
+@media (max-width: 900px) {
+  .lookup-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .route-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 28px 14px 42px;
+  }
+
+  .panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .lookup-form {
+    grid-template-columns: 1fr;
+  }
+}
